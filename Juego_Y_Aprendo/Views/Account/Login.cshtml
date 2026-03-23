@@ -1,0 +1,345 @@
+﻿@model Juego_Y_Aprendo.Models.ViewModels.LoginViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Juego y Aprendo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --pizarra-verde: #2d5a27;
+            --madera: #5d4037;
+            --tiza-blanca: rgba(255, 255, 255, 0.85);
+            --tiza-azul: rgba(173, 216, 230, 0.7);
+            --tiza-amarilla: rgba(255, 255, 150, 0.8);
+            --primary-green: #4CAF50;
+            --primary-dark: #2e7d32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #e8f5e9;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1050px;
+            height: 600px;
+        }
+
+        .main-card {
+            display: flex;
+            background: white;
+            height: 100%;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .form-side {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+            .form-side h2 {
+                font-size: 30px;
+                color: #333;
+                margin-bottom: 10px;
+            }
+
+            .form-side p {
+                color: #777;
+                margin-bottom: 30px;
+            }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+            .input-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 700;
+                color: #555;
+            }
+
+            .input-group input {
+                width: 100%;
+                padding: 13px;
+                border-radius: 15px;
+                border: 2px solid #eee;
+                font-size: 14px;
+                font-family: inherit;
+                transition: 0.3s;
+            }
+
+                .input-group input:focus {
+                    outline: none;
+                    border-color: var(--primary-green);
+                    background-color: #fafffa;
+                }
+
+        .btn-login {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--primary-dark);
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+            .btn-login:active {
+                transform: translateY(4px);
+                box-shadow: 0 0 0;
+            }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+            .footer a {
+                color: #f39c12;
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+        .pizarra-marco {
+            flex: 1.3;
+            background: #8B4513;
+            padding: 18px;
+            border-radius: 0 36px 36px 0;
+            box-shadow: inset 0px 0px 0px 3px #6b2e0e, inset 0 0 20px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: stretch;
+        }
+
+        .pizarra-interior {
+            background: #2d5a27;
+            width: 100%;
+            border-radius: 24px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.3);
+            background-image: radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.12) 2px, transparent 2px), radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.08) 1px, transparent 2px);
+            background-size: 50px 50px, 40px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: 'Gaegu', cursive;
+            color: white;
+        }
+
+        .operaciones-tiza {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.2rem;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.8rem 0.5rem;
+            border-radius: 40px;
+            margin-bottom: 1rem;
+            border: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        .problema {
+            font-size: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-shadow: 2px 2px 0 #1d3a1a;
+            box-shadow: 0 2px 0 #e0e0e0 inset, 0 -1px 0 #333 inset;
+            line-height: 1.2;
+        }
+
+        .instrumentos {
+            display: flex;
+            justify-content: space-evenly;
+            margin: 0.8rem 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 60px;
+            padding: 0.6rem 0.3rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+            .instrumentos i {
+                font-size: 2.2rem;
+                color: white;
+                filter: drop-shadow(2px 2px 0 #1e3a1a);
+                transition: transform 0.2s;
+            }
+
+        .personaje-buhito {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem 1.2rem;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 60px;
+            padding: 0.5rem 1.2rem;
+            border: 3px solid white;
+            margin: 1rem 0 0.5rem 0;
+            align-self: center;
+        }
+
+        .texto-invitacion {
+            font-size: 1.8rem;
+            color: white;
+            padding: 0.2rem 1rem;
+            font-family: 'Gaegu', cursive;
+        }
+
+        .extra-tiza {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            margin-top: 0.3rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+        }
+
+        /* Estilos para las validaciones */
+        .text-danger {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .validation-summary-errors {
+            background: #fdf2f2;
+            border-left: 5px solid #e74c3c;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+            .validation-summary-errors ul {
+                list-style: none;
+                padding: 0;
+                color: #e74c3c;
+                font-weight: 700;
+            }
+
+       
+
+            .container {
+                max-width: 450px;
+                height: auto;
+            }
+
+            .main-card {
+                flex-direction: column;
+            }
+
+            .form-side {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-card">
+            <div class="form-side">
+                <h2>¡Hola de nuevo!</h2>
+                <p>Ingresa tus datos para entrar al mundo de los números.</p>
+
+                <form asp-action="Login" asp-controller="Account" method="post">
+
+                    @* Resumen de errores (ej. "Usuario o contraseña incorrectos") *@
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="input-group">
+                        <label asp-for="Correo">Correo electrónico</label>
+                        <input asp-for="Correo" type="email" placeholder="tucorreo@ejemplo.com" required>
+                        <span asp-validation-for="Correo" class="text-danger"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label asp-for="Contrasena">Contraseña</label>
+                        <input asp-for="Contrasena" type="password" required>
+                        <span asp-validation-for="Contrasena" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn-login">Entrar</button>
+                </form>
+
+                <div class="footer">
+                    <p style="margin-bottom: 10px;">
+                        <a asp-controller="Account" asp-action="ForgotPassword">¿Olvidaste tu contraseña?</a>
+                    </p>
+                    <span>¿No tienes cuenta?</span>
+                    <a asp-action="Register" asp-controller="Account">Regístrate aquí</a>
+                </div>
+            </div>
+
+            <div class="pizarra-marco">
+                <div class="pizarra-interior">
+                    <div class="operaciones-tiza">
+                        <span class="problema">1 + 1 = 2</span>
+                        <span class="problema">2 × 3 = 6</span>
+                        <span class="problema">10 - 4 = 6</span>
+                        <span class="problema">9 ÷ 3 = 3</span>
+                    </div>
+
+                    <div class="instrumentos">
+                        <i class="fas fa-ruler"></i>
+                        <i class="fas fa-drafting-compass"></i>
+                        <i class="fas fa-calculator"></i>
+                        <i class="fas fa-pencil-alt"></i>
+                        <i class="fas fa-book-open"></i>
+                    </div>
+
+                    <div class="personaje-buhito">
+                        <span class="texto-invitacion">✨ ¡Entra y aprende! ✨</span>
+                    </div>
+
+                    <div class="extra-tiza">
+                        <span><i class="fas fa-star"></i> bienvenido</span>
+                        <span><i class="fas fa-smile"></i> diver-tiza</span>
+                        <span><i class="fas fa-calculator"></i> 5+5=10</span>
+                    </div>
+
+                    <div style="text-align: right; font-size: 1.5rem; opacity: 0.9; margin-top: 0.2rem;">
+                        🧮 + 📚 = 🎓
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Scripts para validación sin recargar la página *@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>
